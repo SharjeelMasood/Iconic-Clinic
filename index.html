@@ -1,0 +1,1108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Iconic Clinic - Advanced Healthcare</title>
+    <!-- Font Awesome 6 (Free) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f9fcff;
+            color: #1e2a41;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        :root {
+            --primary: #0a7b7c;
+            --primary-dark: #065f60;
+            --primary-light: #e6f3f3;
+            --secondary: #ff8a5c;
+            --accent: #3f72af;
+            --neutral-light: #f4f8fb;
+            --neutral-dark: #112d4e;
+            --white: #ffffff;
+            --shadow: 0 15px 35px rgba(9, 63, 84, 0.08);
+        }
+
+        /* Animations */
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+
+        @keyframes slideInLeft {
+            from { opacity: 0; transform: translateX(-30px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        @keyframes slideInRight {
+            from { opacity: 0; transform: translateX(30px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .animated-float {
+            animation: float 5s ease-in-out infinite;
+        }
+
+        /* Header - Complete Responsive */
+        header {
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.03);
+            padding: 0.7rem 5%;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(10,123,124,0.1);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-icon {
+            font-size: 2rem;
+            color: var(--primary);
+        }
+
+        .logo-text h1 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            background: linear-gradient(145deg, #0a7b7c, #065f60);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .logo-text span {
+            font-size: 0.75rem;
+            color: var(--neutral-dark);
+            background: var(--primary-light);
+            padding: 2px 10px;
+            border-radius: 20px;
+            display: inline-block;
+            margin-top: 2px;
+        }
+
+        /* Desktop Navigation */
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-menu a {
+            text-decoration: none;
+            font-weight: 600;
+            color: #1e3a4e;
+            font-size: 0.95rem;
+            transition: 0.2s;
+            position: relative;
+            padding-bottom: 5px;
+        }
+
+        .nav-menu a:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0%;
+            height: 2.5px;
+            background: var(--primary);
+            transition: 0.3s;
+            border-radius: 5px;
+        }
+
+        .nav-menu a:hover:after,
+        .nav-menu a.active:after {
+            width: 100%;
+        }
+
+        .nav-menu a:hover {
+            color: var(--primary-dark);
+        }
+
+        .appointment-btn {
+            background: linear-gradient(145deg, var(--primary), #0c8f90);
+            color: white;
+            border: none;
+            padding: 10px 22px;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            transition: 0.25s;
+            box-shadow: 0 6px 15px rgba(10,123,124,0.2);
+        }
+
+        .appointment-btn i {
+            font-size: 0.9rem;
+        }
+
+        .appointment-btn:hover {
+            background: linear-gradient(145deg, #0c8f90, #065f60);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(10,123,124,0.25);
+        }
+
+        /* Mobile Menu - Fully Responsive */
+        .menu-toggle {
+            display: none;
+            font-size: 1.8rem;
+            color: var(--primary);
+            cursor: pointer;
+            background: none;
+            border: none;
+        }
+
+        .mobile-nav {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            width: 100%;
+            background: white;
+            padding: 1.5rem;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            border-top: 1px solid rgba(10,123,124,0.1);
+            border-bottom: 1px solid rgba(10,123,124,0.1);
+            z-index: 999;
+        }
+
+        .mobile-nav.active {
+            display: block;
+        }
+
+        .mobile-nav ul {
+            list-style: none;
+        }
+
+        .mobile-nav li {
+            margin-bottom: 1rem;
+        }
+
+        .mobile-nav a {
+            text-decoration: none;
+            color: #1e3a4e;
+            font-weight: 600;
+            font-size: 1.1rem;
+            display: block;
+            padding: 0.5rem 0;
+        }
+
+        .mobile-appointment {
+            background: linear-gradient(145deg, var(--primary), #0c8f90);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 40px;
+            font-weight: 600;
+            width: 100%;
+            margin-top: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            display: grid;
+            grid-template-columns: 1.1fr 1fr;
+            gap: 40px;
+            max-width: 1400px;
+            margin: 20px auto 40px;
+            padding: 30px 5%;
+            align-items: center;
+        }
+
+        .hero-content {
+            animation: slideInLeft 0.8s ease-out;
+        }
+
+        .hero-badge {
+            background: var(--primary-light);
+            color: var(--primary-dark);
+            padding: 5px 16px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            display: inline-block;
+            margin-bottom: 20px;
+            border-left: 4px solid var(--primary);
+        }
+
+        .hero h2 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            color: var(--neutral-dark);
+        }
+
+        .hero h2 span {
+            color: var(--primary);
+            border-bottom: 4px solid rgba(255,138,92,0.4);
+            display: inline-block;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            color: #4a5f6e;
+            margin-bottom: 25px;
+            max-width: 90%;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 30px;
+            margin-top: 25px;
+        }
+
+        .stat-item h3 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+        }
+
+        .hero-image {
+            position: relative;
+            animation: slideInRight 0.8s ease-out, float 6s infinite;
+            text-align: center;
+        }
+
+        .hero-image img {
+            width: 100%;
+            max-width: 500px;
+            border-radius: 25px;
+            box-shadow: var(--shadow);
+            transform: perspective(800px) rotateY(-2deg);
+            transition: 0.4s;
+            border: 4px solid white;
+        }
+
+        .hero-image img:hover {
+            transform: perspective(800px) rotateY(0deg) scale(1.01);
+        }
+
+        /* Sections Common */
+        .section-title {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .section-title h2 {
+            font-size: 2.3rem;
+            font-weight: 700;
+            color: var(--neutral-dark);
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title h2:after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 4px;
+            background: var(--secondary);
+            border-radius: 4px;
+        }
+
+        .section-title p {
+            color: #5f7a8a;
+            font-size: 1.1rem;
+            margin-top: 18px;
+        }
+
+        /* Services Cards */
+        .services {
+            background: var(--neutral-light);
+            padding: 70px 5%;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 30px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .service-card {
+            background: white;
+            padding: 30px 20px;
+            border-radius: 25px;
+            text-align: center;
+            transition: 0.3s;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.02);
+            border: 1px solid rgba(255,255,255,0.5);
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 40px rgba(10,123,124,0.08);
+            border-color: var(--primary-light);
+        }
+
+        .service-icon {
+            background: var(--primary-light);
+            width: 70px;
+            height: 70px;
+            line-height: 70px;
+            text-align: center;
+            border-radius: 18px;
+            margin: 0 auto 20px;
+            font-size: 2rem;
+            color: var(--primary);
+            transition: 0.25s;
+        }
+
+        .service-card:hover .service-icon {
+            background: var(--primary);
+            color: white;
+        }
+
+        .service-card h3 {
+            margin-bottom: 12px;
+            font-size: 1.3rem;
+        }
+
+        /* Doctors Section */
+        .doctors {
+            padding: 70px 5%;
+            background: white;
+        }
+
+        .doctors-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 30px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .doctor-card {
+            background: white;
+            border-radius: 25px;
+            padding: 25px 15px 25px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.02);
+            transition: 0.3s;
+            border: 1px solid #f0f4f8;
+        }
+
+        .doctor-card:hover {
+            transform: scale(1.02);
+            box-shadow: 0 20px 35px rgba(10,123,124,0.05);
+        }
+
+        .doctor-img {
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid white;
+            box-shadow: 0 8px 18px rgba(10,123,124,0.15);
+            margin-bottom: 15px;
+        }
+
+        /* Facility Section */
+        .facility {
+            background: var(--neutral-light);
+            padding: 70px 5%;
+        }
+
+        .facility-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 25px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .facility-item {
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.03);
+            transition: 0.4s;
+            aspect-ratio: 4/3;
+            position: relative;
+        }
+
+        .facility-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: 0.5s;
+        }
+
+        .facility-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .facility-item .overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(10,123,124,0.85), transparent);
+            color: white;
+            padding: 12px;
+            font-weight: 600;
+            opacity: 0;
+            transition: 0.3s;
+        }
+
+        .facility-item:hover .overlay {
+            opacity: 1;
+        }
+
+        /* About Section - NEW 7th Section */
+        .about {
+            padding: 70px 5%;
+            background: white;
+        }
+
+        .about-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            max-width: 1200px;
+            margin: 0 auto;
+            align-items: center;
+        }
+
+        .about-content h3 {
+            font-size: 2rem;
+            color: var(--neutral-dark);
+            margin-bottom: 20px;
+        }
+
+        .about-content p {
+            color: #4a5f6e;
+            margin-bottom: 20px;
+            font-size: 1.05rem;
+        }
+
+        .about-features {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .feature-item i {
+            color: var(--primary);
+            font-size: 1.3rem;
+        }
+
+        .about-image img {
+            width: 100%;
+            border-radius: 25px;
+            box-shadow: var(--shadow);
+        }
+
+        /* Testimonials */
+        .testimonials {
+            padding: 70px 5%;
+            background: var(--neutral-light);
+        }
+
+        .testimonial-card {
+            background: white;
+            padding: 35px;
+            border-radius: 30px;
+            max-width: 900px;
+            margin: 0 auto;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.02);
+        }
+
+        /* Contact */
+        .contact {
+            padding: 70px 5%;
+            background: white;
+        }
+
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .contact-info, .contact-form {
+            background: white;
+            padding: 35px;
+            border-radius: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.02);
+            border: 1px solid #eef3f7;
+        }
+
+        .contact-info h3, .contact-form h3 {
+            font-size: 1.6rem;
+            margin-bottom: 25px;
+            color: var(--neutral-dark);
+        }
+
+        .contact-info p {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .contact-info i {
+            color: var(--primary);
+            width: 20px;
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 14px;
+            margin-bottom: 15px;
+            border-radius: 12px;
+            border: 1px solid #dbe7ed;
+            font-family: inherit;
+        }
+
+        /* Footer */
+        footer {
+            background: #0c2c3a;
+            color: #d2e4e4;
+            padding: 50px 5% 20px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .footer-logo h2 {
+            color: white;
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+        }
+
+        .footer-links h4, .footer-contact h4 {
+            color: white;
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: #c6d9db;
+            text-decoration: none;
+        }
+
+        .footer-copyright {
+            text-align: center;
+            padding-top: 40px;
+            margin-top: 40px;
+            border-top: 1px solid #2f5a62;
+        }
+
+        /* Responsive Design - Complete */
+        @media screen and (max-width: 992px) {
+            .hero {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            
+            .hero p {
+                max-width: 100%;
+            }
+            
+            .hero-stats {
+                justify-content: center;
+            }
+            
+            .hero-image {
+                order: -1;
+            }
+            
+            .about-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .about-image {
+                order: -1;
+            }
+            
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media screen and (max-width: 768px) {
+            /* Mobile Header */
+            .nav-menu {
+                display: none;
+            }
+            
+            .menu-toggle {
+                display: block;
+            }
+            
+            .logo-text h1 {
+                font-size: 1.4rem;
+            }
+            
+            .hero h2 {
+                font-size: 2.2rem;
+            }
+            
+            .section-title h2 {
+                font-size: 1.9rem;
+            }
+            
+            .cards-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .doctors-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            
+            .facility-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media screen and (max-width: 480px) {
+            .logo-text h1 {
+                font-size: 1.2rem;
+            }
+            
+            .logo-text span {
+                font-size: 0.7rem;
+            }
+            
+            .hero h2 {
+                font-size: 1.8rem;
+            }
+            
+            .hero-stats {
+                flex-direction: column;
+                gap: 10px;
+                align-items: center;
+            }
+            
+            .doctors-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .facility-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .about-features {
+                grid-template-columns: 1fr;
+            }
+            
+            .contact-info, .contact-form {
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header - Fully Responsive -->
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <i class="fas fa-clinic-medical logo-icon animated-float"></i>
+                <div class="logo-text">
+                    <h1>Iconic Clinic</h1>
+                    <span>Excellence in Care</span>
+                </div>
+            </div>
+            
+            <!-- Desktop Navigation -->
+            <nav>
+                <ul class="nav-menu">
+                    <li><a href="#home" class="active">Home</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#doctors">Doctors</a></li>
+                    <li><a href="#facility">Facility</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+            
+            <!-- Desktop Appointment Button -->
+            <button class="appointment-btn desktop-btn"><i class="fas fa-calendar-check"></i> Book Now</button>
+            
+            <!-- Mobile Menu Toggle -->
+            <button class="menu-toggle" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+        
+        <!-- Mobile Navigation Menu -->
+        <div class="mobile-nav" id="mobileNav">
+            <ul>
+                <li><a href="#home" onclick="closeMenu()">Home</a></li>
+                <li><a href="#services" onclick="closeMenu()">Services</a></li>
+                <li><a href="#doctors" onclick="closeMenu()">Doctors</a></li>
+                <li><a href="#facility" onclick="closeMenu()">Facility</a></li>
+                <li><a href="#about" onclick="closeMenu()">About</a></li>
+                <li><a href="#contact" onclick="closeMenu()">Contact</a></li>
+            </ul>
+            <button class="mobile-appointment"><i class="fas fa-calendar-check"></i> Book Appointment</button>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="home" class="hero">
+            <div class="hero-content">
+                <span class="hero-badge"><i class="fas fa-star"></i> Trusted Since 2010</span>
+                <h2>Your Health, <span>Our Priority</span></h2>
+                <p>Experience world-class healthcare with personalized attention, modern technology, and 24/7 emergency services.</p>
+                <div class="hero-stats">
+                    <div class="stat-item"><h3>15+</h3><p>Years</p></div>
+                    <div class="stat-item"><h3>25k+</h3><p>Patients</p></div>
+                    <div class="stat-item"><h3>50+</h3><p>Doctors</p></div>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="hero-bg-shape"></div>
+                <img src="data:image/jpeg;base64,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" alt="Iconic Clinic" loading="lazy">
+            </div>
+        </section>
+
+        <!-- Services Section -->
+        <section id="services" class="services">
+            <div class="section-title">
+                <h2>Our Services</h2>
+                <p>Comprehensive healthcare solutions</p>
+            </div>
+            <div class="cards-grid">
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-heartbeat"></i></div>
+                    <h3>Cardiology</h3>
+                    <p>Expert heart care with advanced diagnostics.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-brain"></i></div>
+                    <h3>Neurology</h3>
+                    <p>Complete brain and nerve care.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-bone"></i></div>
+                    <h3>Orthopedics</h3>
+                    <p>Joint replacements & sports injuries.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-child"></i></div>
+                    <h3>Pediatrics</h3>
+                    <p>Specialized child healthcare.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-female"></i></div>
+                    <h3>Gynecology</h3>
+                    <p>Complete women's health services.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-lungs"></i></div>
+                    <h3>Pulmonology</h3>
+                    <p>Respiratory & sleep disorders.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Doctors Section -->
+        <section id="doctors" class="doctors">
+            <div class="section-title">
+                <h2>Our Specialists</h2>
+                <p>Experienced medical team</p>
+            </div>
+            <div class="doctors-grid">
+                <div class="doctor-card">
+                    <img class="doctor-img" src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?q=80&w=2070&auto=format&fit=crop" alt="Dr. Sarah" loading="lazy">
+                    <h3>Dr. Sarah Khan</h3>
+                    <p style="color: var(--primary);">Cardiologist</p>
+                </div>
+                <div class="doctor-card">
+                    <img class="doctor-img" src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?q=80&w=2070&auto=format&fit=crop" alt="Dr. Ahmed" loading="lazy">
+                    <h3>Dr. Ahmed Raza</h3>
+                    <p style="color: var(--primary);">Neurologist</p>
+                </div>
+                <div class="doctor-card">
+                    <img class="doctor-img" src="https://images.unsplash.com/photo-1594824476967-48c8b964273f?q=80&w=1974&auto=format&fit=crop" alt="Dr. Priya" loading="lazy">
+                    <h3>Dr. Priya Sharma</h3>
+                    <p style="color: var(--primary);">Pediatrician</p>
+                </div>
+                <div class="doctor-card">
+                    <img class="doctor-img" src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?q=80&w=1964&auto=format&fit=crop" alt="Dr. Imran" loading="lazy">
+                    <h3>Dr. Imran Ali</h3>
+                    <p style="color: var(--primary);">Orthopedic</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Facility Section -->
+        <section id="facility" class="facility">
+            <div class="section-title">
+                <h2>Our Facility</h2>
+                <p>State-of-the-art infrastructure</p>
+            </div>
+            <div class="facility-grid">
+                <div class="facility-item">
+                    <img src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?q=80&w=2053&auto=format&fit=crop" alt="Reception" loading="lazy">
+                    <div class="overlay">Reception</div>
+                </div>
+                <div class="facility-item">
+                    <img src="https://images.unsplash.com/photo-1581595219315-a187dd40c322?q=80&w=2070&auto=format&fit=crop" alt="OT" loading="lazy">
+                    <div class="overlay">Operation Theatre</div>
+                </div>
+                <div class="facility-item">
+                    <img src="https://images.unsplash.com/photo-1586773860418-d37222d8fce3?q=80&w=2073&auto=format&fit=crop" alt="ICU" loading="lazy">
+                    <div class="overlay">ICU</div>
+                </div>
+                <div class="facility-item">
+                    <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?q=80&w=2070&auto=format&fit=crop" alt="Radiology" loading="lazy">
+                    <div class="overlay">Radiology</div>
+                </div>
+                <div class="facility-item">
+                    <img src="https://images.unsplash.com/photo-1631815588090-d4bfec5b1ccb?q=80&w=1964&auto=format&fit=crop" alt="Ward" loading="lazy">
+                    <div class="overlay">Private Rooms</div>
+                </div>
+                <div class="facility-item">
+                    <img src="https://images.unsplash.com/photo-1582719508461-905c673771fd?q=80&w=2025&auto=format&fit=crop" alt="Pharmacy" loading="lazy">
+                    <div class="overlay">Pharmacy</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section - 7th Section -->
+        <section id="about" class="about">
+            <div class="section-title">
+                <h2>About Iconic Clinic</h2>
+                <p>Excellence in healthcare since 2010</p>
+            </div>
+            <div class="about-container">
+                <div class="about-content">
+                    <h3>We Care About Your Health</h3>
+                    <p>Iconic Clinic is Karachi's premier healthcare facility with a patient-first approach. We combine medical expertise with compassion to deliver the best outcomes.</p>
+                    <p>Our 50+ specialists and 200+ support staff work 24/7 to ensure you receive world-class treatment in a comfortable environment.</p>
+                    <div class="about-features">
+                        <div class="feature-item">
+                            <i class="fas fa-certificate"></i>
+                            <span>ISO Certified</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-trophy"></i>
+                            <span>Award Winning</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-user-md"></i>
+                            <span>Expert Doctors</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-microscope"></i>
+                            <span>Modern Lab</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1584820927498-cfe5211fd8bf?q=80&w=1974&auto=format&fit=crop" alt="About Iconic Clinic" loading="lazy">
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials -->
+        <section class="testimonials">
+            <div class="section-title">
+                <h2>Patient Stories</h2>
+                <p>What our patients say</p>
+            </div>
+            <div class="testimonial-card">
+                <i class="fas fa-quote-left" style="font-size: 2rem; color: var(--primary); opacity: 0.2;"></i>
+                <p style="font-size: 1.2rem; font-style: italic; margin: 20px 0;">"Iconic Clinic transformed my life. The knee replacement surgery was smooth and the staff is incredibly caring. Highly recommended!"</p>
+                <div style="display: flex; align-items: center; gap: 15px;">
+                    <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=1976&auto=format&fit=crop" style="width: 55px; height: 55px; border-radius: 50%; object-fit: cover;" alt="Patient">
+                    <div><strong>Ramesh Gupta</strong><br>Orthopedic Patient</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="contact">
+            <div class="section-title">
+                <h2>Contact Us</h2>
+                <p>We're here to help 24/7</p>
+            </div>
+            <div class="contact-container">
+                <div class="contact-info">
+                    <h3>Visit Our Clinic</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> 42 Healthcare Avenue, Block D, Karachi</p>
+                    <p><i class="fas fa-phone"></i> +92 21 111 123 456</p>
+                    <p><i class="fas fa-envelope"></i> care@iconicclinic.pk</p>
+                    <p><i class="fas fa-clock"></i> 24/7 Emergency • Mon-Sat: 10am-8pm</p>
+                    <p style="margin-top: 20px; background: var(--primary-light); padding: 12px; border-radius: 12px;"><strong>🚑 Ambulance:</strong> 1020 (24/7 Free Service)</p>
+                </div>
+                <div class="contact-form">
+                    <h3>Send Message</h3>
+                    <form>
+                        <input type="text" placeholder="Your Name">
+                        <input type="email" placeholder="Email Address">
+                        <input type="text" placeholder="Phone Number">
+                        <textarea rows="3" placeholder="Your Message"></textarea>
+                        <button type="submit" class="appointment-btn" style="width: 100%; justify-content: center;">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">
+                <h2>Iconic Clinic</h2>
+                <p>Excellence. Compassion. Innovation.</p>
+                <div style="display: flex; gap: 16px; margin-top: 20px; font-size: 1.3rem;">
+                    <i class="fab fa-facebook"></i>
+                    <i class="fab fa-twitter"></i>
+                    <i class="fab fa-instagram"></i>
+                    <i class="fab fa-linkedin"></i>
+                </div>
+            </div>
+            <div class="footer-links">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#doctors">Doctors</a></li>
+                    <li><a href="#about">About Us</a></li>
+                </ul>
+            </div>
+            <div class="footer-contact">
+                <h4>Emergency</h4>
+                <p>📞 1020 - Ambulance</p>
+                <p>📞 +92 21 111 123 457</p>
+                <p>✉️ emergency@iconicclinic.pk</p>
+            </div>
+        </div>
+        <div class="footer-copyright">
+            <p>&copy; 2025 Iconic Clinic. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Mobile Menu JavaScript -->
+    <script>
+        const menuToggle = document.getElementById('menuToggle');
+        const mobileNav = document.getElementById('mobileNav');
+        
+        menuToggle.addEventListener('click', function() {
+            mobileNav.classList.toggle('active');
+            
+            // Change icon based on menu state
+            const icon = menuToggle.querySelector('i');
+            if (mobileNav.classList.contains('active')) {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-times');
+            } else {
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            }
+        });
+        
+        // Close menu when clicking on a link
+        function closeMenu() {
+            mobileNav.classList.remove('active');
+            const icon = menuToggle.querySelector('i');
+            icon.classList.remove('fa-times');
+            icon.classList.add('fa-bars');
+        }
+        
+        // Close menu when clicking outside
+        document.addEventListener('click', function(event) {
+            if (!menuToggle.contains(event.target) && !mobileNav.contains(event.target)) {
+                mobileNav.classList.remove('active');
+                const icon = menuToggle.querySelector('i');
+                if(icon) {
+                    icon.classList.remove('fa-times');
+                    icon.classList.add('fa-bars');
+                }
+            }
+        });
+        
+        // Active link highlighting
+        const sections = document.querySelectorAll('section[id]');
+        const navLinks = document.querySelectorAll('.nav-menu a, .mobile-nav a');
+        
+        window.addEventListener('scroll', function() {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (scrollY >= (sectionTop - 200)) {
+                    current = section.getAttribute('id');
+                }
+            });
+            
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
